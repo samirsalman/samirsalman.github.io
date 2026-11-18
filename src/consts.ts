@@ -12,7 +12,7 @@ export const LINKS = {
 	x: 'https://x.com/samirsalman_',
 };
 
-/** Prefix an internal path with the site's base (e.g. "/web-site/"). */
+/** Prefix an internal path with the site's base (e.g. "/" or "/some-base/"). */
 export function url(path = ''): string {
 	const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 	return base + path.replace(/^\//, '');

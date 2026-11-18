@@ -1,10 +1,10 @@
-# samirsalman.github.io/web-site
+# samirsalman.github.io
 
 Personal site and blog, built with [Astro](https://astro.build). Deployed to GitHub Pages on every push to `master`.
 
 ```bash
 npm install
-npm run dev      # http://localhost:4321/web-site/
+npm run dev      # http://localhost:4321/
 npm run build
 ```
 

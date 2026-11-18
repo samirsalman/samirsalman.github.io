@@ -1,6 +1,6 @@
 ---
 # Copy this file to e.g. `my-first-post.md` (no leading underscore) to start a post.
-# The file name becomes the URL: /web-site/blog/my-first-post/
+# The file name becomes the URL: /blog/my-first-post/
 title: 'Post title'
 description: 'One sentence that shows up in search results and link previews.'
 pubDate: '2026-11-18'
