@@ -1,0 +1,105 @@
+---
+import { url, LINKS } from '../consts';
+---
+
+<dialog id="shortcuts" aria-label="Keyboard shortcuts">
+	<p class="title">$ man samir</p>
+	<dl>
+		<dt><kbd>h</kbd></dt><dd>home</dd>
+		<dt><kbd>b</kbd></dt><dd>blog</dd>
+		<dt><kbd>g</kbd></dt><dd>github</dd>
+		<dt><kbd>t</kbd></dt><dd>toggle theme</dd>
+		<dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>scroll, the vim way</dd>
+		<dt><kbd>?</kbd></dt><dd>this help</dd>
+		<dt><kbd>esc</kbd></dt><dd>close</dd>
+	</dl>
+	<form method="dialog"><button>:q</button></form>
+</dialog>
+
+<script is:inline define:vars={{ home: url(), blog: url('blog/'), github: LINKS.github }}>
+	(() => {
+		const dialog = document.getElementById('shortcuts');
+		const open = () => dialog?.open || dialog?.showModal();
+		document.querySelectorAll('[data-open-help]').forEach((b) => b.addEventListener('click', open));
+		dialog?.addEventListener('click', (e) => e.target === dialog && dialog.close());
+
+		const actions = {
+			h: () => (location.href = home),
+			b: () => (location.href = blog),
+			g: () => window.open(github, '_blank', 'noopener'),
+			t: () => document.getElementById('theme-toggle')?.click(),
+			j: () => scrollBy({ top: 80 }),
+			k: () => scrollBy({ top: -80 }),
+			'?': open,
+		};
+
+		document.addEventListener('keydown', (e) => {
+			if (e.metaKey || e.ctrlKey || e.altKey) return;
+			const t = e.target;
+			if (t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+			if (dialog?.open && e.key !== '?') return;
+			const fn = actions[e.key];
+			if (fn) {
+				e.preventDefault();
+				fn();
+			}
+		});
+
+		console.log(
+			'%c> hello, fellow nerd 👋\n%cthis site is plain Astro + Markdown, no trackers.\nsource: github.com/samirsalman/samirsalman.github.io\npress ? on the page for shortcuts.',
+			'font: 600 14px ui-monospace, monospace',
+			'font: 12px ui-monospace, monospace; color: #888',
+		);
+	})();
+</script>
+
+<style>
+	dialog {
+		border: 1px solid var(--faint);
+		border-radius: 8px;
+		background: var(--bg);
+		color: var(--fg);
+		padding: 1.25rem 1.5rem;
+		width: min(22rem, calc(100vw - 2rem));
+		font: inherit;
+		font-size: 0.85rem;
+	}
+	dialog::backdrop {
+		background: rgb(0 0 0 / 0.35);
+	}
+	.title {
+		color: var(--muted);
+		margin-bottom: 1rem;
+	}
+	dl {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 0.5rem 1.25rem;
+		margin: 0;
+	}
+	dd {
+		margin: 0;
+		color: var(--muted);
+	}
+	form {
+		margin-top: 1.25rem;
+		text-align: right;
+	}
+	button {
+		font: inherit;
+		background: none;
+		border: 1px solid var(--faint);
+		border-radius: 4px;
+		color: var(--fg);
+		padding: 0.15rem 0.6rem;
+		cursor: pointer;
+	}
+	:global(kbd) {
+		font: inherit;
+		font-size: 0.8em;
+		border: 1px solid var(--faint);
+		border-bottom-width: 2px;
+		border-radius: 4px;
+		padding: 0 0.35em;
+	}
+</style>

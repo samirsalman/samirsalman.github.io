@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../consts';
+---
+
+<Base title="404" description="Page not found.">
+	<section>
+		<pre class="term"><span class="muted">$</span> cat <span class="path">this-page</span>
+cat: <span class="path">this-page</span>: No such file or directory
+<span class="muted">$</span> echo $?
+404
+<span class="muted">$</span> cd ~<span class="cursor" aria-hidden="true"></span></pre>
+		<p><a href={url()}>← take me home</a> <span class="muted">(or press <kbd>h</kbd>)</span></p>
+	</section>
+</Base>
+
+<script is:inline>
+	document.querySelectorAll('.path').forEach((el) => (el.textContent = location.pathname));
+</script>
+
+<style>
+	.term {
+		font: inherit;
+		white-space: pre-wrap;
+		word-break: break-all;
+		margin: 0 0 2.5rem;
+	}
+</style>
