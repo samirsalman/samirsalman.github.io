@@ -1,6 +1,19 @@
-// Place any global data in this file.
-// You can import this data from anywhere in your site by using the `import` keyword.
+// Global site data. Edit here, and it updates everywhere.
 
-export const SITE_TITLE = 'Samir Salman · MLOps Engineer';
+export const SITE_TITLE = 'Samir Salman';
 export const SITE_DESCRIPTION =
-    'MLOps engineer building reliable AI infrastructure, multi-agent systems, and production-ready NLP workflows.';
+	'Machine learning engineer from Rome. I build AI systems that make it to production, and write about it.';
+
+export const EMAIL = 'samirsalman.dev@gmail.com';
+
+export const LINKS = {
+	github: 'https://github.com/samirsalman',
+	linkedin: 'https://www.linkedin.com/in/samir-salman-9bb92112a/',
+	x: 'https://x.com/samirsalman_',
+};
+
+/** Prefix an internal path with the site's base (e.g. "/web-site/"). */
+export function url(path = ''): string {
+	const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+	return base + path.replace(/^\//, '');
+}

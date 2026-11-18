@@ -7,5 +7,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
 	site: 'https://samirsalman.github.io/web-site',
 	base: '/web-site',
+	// The old /about page now lives on the homepage.
+	redirects: { '/about': '/' },
 	integrations: [mdx(), sitemap()],
 });

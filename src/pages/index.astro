@@ -1,554 +1,120 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { SITE_TITLE, SITE_DESCRIPTION, EMAIL, LINKS, url } from '../consts';
+import { getPosts } from '../lib/posts';
+
+const posts = (await getPosts()).slice(0, 5);
+
+const work = [
+	{ role: 'Founding Engineer', org: 'Stealth AI startup', place: 'London', years: '2026 –' },
+	{ role: 'Lead ML Engineer', org: 'Stip AI', place: 'Rome', years: '2024 – 2026' },
+	{ role: 'MLOps / ML Engineer', org: 'Translated', place: 'Rome', years: '2022 – 2024' },
+	{ role: 'AI Specialist', org: 'Stip', place: 'Rome', years: '2021 – 2022' },
+	{ role: 'Research Scholar', org: 'Almawave', place: 'Rome', years: '2020 – 2021' },
+];
+
+const projects = [
+	{ name: 'burocratese', href: 'https://github.com/samirsalman/burocratese', note: 'an agent that turns Italian bureaucratese into plain language' },
+	{ name: 'docugenius', href: 'https://github.com/samirsalman/docugenius', note: 'LLM-written docstrings, from the CLI' },
+	{ name: 'distillai', href: 'https://github.com/samirsalman/distillai', note: 'knowledge distillation for PyTorch Lightning' },
+	{ name: 'neuropulse', href: 'https://github.com/samirsalman/neuropulse', note: 'lightweight GPU monitoring for clusters' },
+	{ name: 'AmazonOffers-TelegramBot', href: 'https://github.com/samirsalman/AmazonOffers-TelegramBot', note: 'the deals bot that got 150+ stars' },
+];
+
+const papers = [
+	{ title: 'Every Time I Fire a Conversational Designer, the Performance of the Dialog System Goes Down', venue: 'LREC 2022', href: 'https://aclanthology.org/2022.lrec-1.15.pdf' },
+	{ title: 'Combining Transformer-based Architectures for Stance Detection', venue: 'EVALITA 2020 · best system', href: 'https://ceur-ws.org/Vol-2765/paper99.pdf' },
+];
 ---
 
-<!doctype html>
-<html lang="en">
+<Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<section class="intro">
+		<h1>Hi, I'm Samir.</h1>
+		<p>
+			I'm a machine learning engineer from Rome. I like taking AI out of the notebook and turning it into
+			something people actually use, and making the infrastructure underneath it quietly reliable.
+		</p>
+		<p>
+			Right now I'm a founding engineer at a stealth AI startup in London, building from zero again. Before
+			that I built the AI team at Stip AI from
+			scratch (voice agents, RAG, lots of LangGraph), and kept 100+ machine translation models running in
+			production at <a href="https://translated.com" target="_blank" rel="noopener">Translated</a>.
+		</p>
+		<p>
+			I'm starting to <a href={url('blog/')}>write</a> about what I learn along the way. The best way to reach
+			me is <a href={`mailto:${EMAIL}`}>email</a>.
+		</p>
+	</section>
 
-<head>
-	<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-</head>
+	<section>
+		<h2>Writing</h2>
+		<PostList posts={posts} />
+	</section>
 
-<body>
-	<Header />
-	<main class="home">
-		<section class="hero">
-			<p class="eyebrow">Lead ML Engineer @ Stip AI • Based in Rome</p>
-			<h1>Building resilient AI infrastructure and human-centered agents.</h1>
-			<p class="intro">
-				I design and scale Retrieval-Augmented Generation pipelines, multi-agent voice systems, and GPU-first MLOps
-				platforms that take products from research to production. Previously, I led AI production at Translated,
-				automating deployments for 100+ machine translation models.
-			</p>
-			<div class="cta-group">
-				<a class="cta primary" href="mailto:samirsalman.dev@gmail.com">Let’s collaborate</a>
-				<a class="cta secondary" href="https://www.linkedin.com/in/samir-salman-9bb92112a/" target="_blank"
-					rel="noopener">LinkedIn</a>
-				<a class="cta secondary" href="https://github.com/samirsalman" target="_blank" rel="noopener">GitHub</a>
-			</div>
-		</section>
-
-		<section class="impact">
-			<h2>Impact at a glance</h2>
-			<div class="impact-grid">
-				<div class="metric">
-					<span class="metric-value">100+</span>
-					<span class="metric-label">production MT models deployed with automated pipelines</span>
-				</div>
-				<div class="metric">
-					<span class="metric-value">30%</span>
-					<span class="metric-label">idle time saved with custom distributed training framework</span>
-				</div>
-				<div class="metric">
-					<span class="metric-value">100k+</span>
-					<span class="metric-label">human-labeled datapoints generated via in-house tooling</span>
-				</div>
-			</div>
-		</section>
-
-		<section class="focus">
-			<h2>Current focus areas</h2>
-			<ul>
-				<li><strong>Retrieval-Augmented Generation at scale:</strong> metadata-rich ingestion, safety guardrails, and
-					latency-sensitive serving.</li>
-				<li><strong>Multi-agent voice systems:</strong> real-time customer experiences powered by LangGraph &
-					LangChain orchestration.</li>
-				<li><strong>MLOps foundations:</strong> platform reliability across Kubernetes, SLURM, and NVIDIA DGX
-					infrastructure.</li>
-			</ul>
-		</section>
-
-		<section class="experience-preview">
-			<h2>Where I make an impact</h2>
-			<div class="experience-cards">
-				<article>
-					<h3>Stip AI · Lead ML Engineer</h3>
-					<p>Shaping the company’s AI roadmap, from multi-agent platform design to production-grade RAG systems and
-						voice assistants.</p>
-				</article>
-				<article>
-					<h3>Translated · AI Production Team Lead</h3>
-					<p>Owned on-prem infrastructure, automated CI/CD for deep learning, and mentored engineers shipping MT and TTS
-						models worldwide.</p>
-				</article>
-			</div>
-		</section>
-
-		<section class="projects">
-			<div class="section-heading">
-				<h2>Featured work</h2>
-				<a class="section-link" href="https://github.com/samirsalman?tab=repositories" target="_blank"
-					rel="noopener">Explore all repositories ↗</a>
-			</div>
-			<div class="project-grid">
-				<article>
-					<h3><a href="https://github.com/samirsalman/AmazonOffers-TelegramBot" target="_blank" rel="noopener">AmazonOffers-TelegramBot</a></h3>
-					<p>A 150+⭐ Python bot that monitors Amazon deals and broadcasts curated drops to thousands of subscribers with
-						minimal latency.</p>
-					<ul>
-						<li>Python</li>
-						<li>Serverless automations</li>
-					</ul>
-				</article>
-				<article>
-					<h3><a href="https://github.com/samirsalman/docugenius" target="_blank" rel="noopener">Docugenius</a></h3>
-					<p>CLI toolkit that leverages LLMs to generate consistent docstrings, improving engineering velocity and knowledge
-						transfer.</p>
-					<ul>
-						<li>Python</li>
-						<li>LLM</li>
-					</ul>
-				</article>
-				<article>
-					<h3><a href="https://github.com/samirsalman/distillai" target="_blank" rel="noopener">DistillAI</a></h3>
-					<p>PyTorch Lightning extension that packages best practices for knowledge distillation into a friendly, reusable
-						training loop.</p>
-					<ul>
-						<li>PyTorch Lightning</li>
-						<li>Knowledge Distillation</li>
-					</ul>
-				</article>
-				<article>
-					<h3><a href="https://github.com/samirsalman/neuropulse" target="_blank" rel="noopener">Neuropulse</a></h3>
-					<p>Lightweight GPU observability toolkit that keeps distributed clusters healthy with visual telemetry and
-						alerts.</p>
-					<ul>
-						<li>Observability</li>
-						<li>NVIDIA CUDA</li>
-					</ul>
-				</article>
-				<article>
-					<h3><a href="https://github.com/samirsalman/notiziario" target="_blank" rel="noopener">Notiziario</a></h3>
-					<p>Streaming pipeline that enriches news articles with LLM-assisted metadata, powering smarter editorial search and
-						retrieval.</p>
-					<ul>
-						<li>LLM pipelines</li>
-						<li>FastAPI</li>
-					</ul>
-				</article>
-				<article>
-					<h3><a href="https://github.com/samirsalman/burocratese" target="_blank" rel="noopener">Burocratese</a></h3>
-					<p>Simplify bureaucracy. An AI agent that translates complex legal, fiscal, and bureaucratic documents into clear, plain language.</p>
-					<ul>
-						<li>LangGraph</li>
-						<li>Qdrant</li>
-						<li>Docling</li>
-					</ul>
-				</article>
-			</div>
-		</section>
-
-		<section class="playground" id="nerd-playground">
-			<h2>Nerd playground</h2>
-			<p>Guide the cache-hungry snake to ingest rogue data packets before the latency monster wakes up.</p>
-			<div class="game-card" data-game>
-				<div class="game-header">
-					<div class="game-header-main">
-						<p class="game-instructions" id="game-instructions">Use arrow keys, WASD, swipes, or the on-screen pad to steer. Collect eight packets to unlock a nerdy lab note.</p>
-						<button type="button" id="game-toggle" class="cta primary">Boot sequence</button>
-					</div>
-				</div>
-				<div class="game-stage">
-					<canvas id="game-canvas" width="360" height="360" role="img"
-						aria-label="Snake game grid where a purple snake eats glowing data packets"></canvas>
-					<p class="game-status" id="game-status" aria-live="polite"></p>
-					<div class="game-controls" id="game-controls" role="group" aria-label="Directional controls">
-						<button type="button" class="game-control" data-direction="up">
-							<span aria-hidden="true">↑</span>
-							<span class="sr-only">Move up</span>
-						</button>
-						<button type="button" class="game-control" data-direction="left">
-							<span aria-hidden="true">←</span>
-							<span class="sr-only">Move left</span>
-						</button>
-						<button type="button" class="game-control" data-direction="down">
-							<span aria-hidden="true">↓</span>
-							<span class="sr-only">Move down</span>
-						</button>
-						<button type="button" class="game-control" data-direction="right">
-							<span aria-hidden="true">→</span>
-							<span class="sr-only">Move right</span>
-						</button>
-					</div>
-				</div>
-				<div class="game-stats" aria-live="polite">
-					<span>Score: <strong id="game-score">0</strong></span>
-					<span>Best: <strong id="game-best">0</strong></span>
-				</div>
-				<div class="game-quote" id="game-quote" hidden>
-					<p>You won! Final nerd note:</p>
-					<blockquote>“Victory tastes like cache hits. Keep your snakes vectorized and your latency low.”</blockquote>
-				</div>
-			</div>
-		</section>
-	</main>
-	<script>
-		const GRID_SIZE = 15;
-		const CELL_SIZE = 24;
-		const TICK_MS = 150;
-		const TARGET_SCORE = 8;
-		const STORAGE_KEY = 'nerdSnakeBestScore';
-
-		const canvas = document.getElementById('game-canvas');
-		const ctx = canvas?.getContext('2d');
-		const toggleBtn = document.getElementById('game-toggle');
-		const scoreEl = document.getElementById('game-score');
-		const bestEl = document.getElementById('game-best');
-		const statusEl = document.getElementById('game-status');
-		const quoteEl = document.getElementById('game-quote');
-		const controlsEl = document.getElementById('game-controls');
-		let animationId;
-		let lastTick = 0;
-		let bestScore = 0;
-		let gameState;
-		let touchStartPoint;
-
-		const loadBestScore = () => {
-			try {
-				const stored = window.localStorage.getItem(STORAGE_KEY);
-				if (stored) {
-					bestScore = Number.parseInt(stored, 10) || 0;
-				}
-			} catch (_error) {
-				bestScore = 0;
+	<section>
+		<h2>Work</h2>
+		<ul class="rows">
+			{
+				work.map((w) => (
+					<li>
+						<span>
+							{w.role} <span class="muted">@ {w.org}</span>
+						</span>
+						<span class="meta">{w.years}</span>
+					</li>
+				))
 			}
-			if (bestEl) {
-				bestEl.textContent = String(bestScore);
+		</ul>
+		<p class="more muted">
+			M.Sc. in Computer Science, Tor Vergata, cum laude. Full story on
+			<a href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a> or in my
+			<a href={url('resume-samir-salman.pdf')} target="_blank" rel="noopener">resume</a>.
+		</p>
+	</section>
+
+	<section>
+		<h2>Side projects</h2>
+		<ul class="rows">
+			{
+				projects.map((p) => (
+					<li>
+						<span>
+							<a href={p.href} target="_blank" rel="noopener">{p.name}</a>
+							<span class="sub">{p.note}</span>
+						</span>
+					</li>
+				))
 			}
-		};
+		</ul>
+		<p class="more muted">
+			More on <a href={LINKS.github} target="_blank" rel="noopener">GitHub</a>.
+		</p>
+	</section>
 
-		const saveBestScore = () => {
-			try {
-				window.localStorage.setItem(STORAGE_KEY, String(bestScore));
-			} catch (_error) {
-				/* noop */
+	<section>
+		<h2>Papers</h2>
+		<ul class="rows">
+			{
+				papers.map((p) => (
+					<li>
+						<span>
+							<a href={p.href} target="_blank" rel="noopener">{p.title}</a>
+							<span class="sub">{p.venue}</span>
+						</span>
+					</li>
+				))
 			}
-		};
+		</ul>
+	</section>
+</Base>
 
-		const setStatus = (message) => {
-			if (statusEl) {
-				statusEl.textContent = message;
-			}
-		};
-
-		const updateScore = () => {
-			if (scoreEl && gameState) {
-				scoreEl.textContent = String(gameState.score);
-			}
-		};
-
-		const setQuoteVisible = (isVisible) => {
-			if (quoteEl) {
-				quoteEl.hidden = !isVisible;
-			}
-		};
-
-		const randomInt = (max) => Math.floor(Math.random() * max);
-		const keyFor = (x, y) => `${x}:${y}`;
-
-		const directionFromName = (name) => {
-			switch (name) {
-				case 'up':
-					return { x: 0, y: -1 };
-				case 'down':
-					return { x: 0, y: 1 };
-				case 'left':
-					return { x: -1, y: 0 };
-				case 'right':
-					return { x: 1, y: 0 };
-				default:
-					return null;
-			}
-		};
-
-		const spawnFood = (snake) => {
-			const occupied = new Set(snake.map((segment) => keyFor(segment.x, segment.y)));
-			let candidate = { x: randomInt(GRID_SIZE), y: randomInt(GRID_SIZE) };
-			let safety = 0;
-			while (occupied.has(keyFor(candidate.x, candidate.y)) && safety < 200) {
-				candidate = { x: randomInt(GRID_SIZE), y: randomInt(GRID_SIZE) };
-				safety += 1;
-			}
-			return candidate;
-		};
-
-		const resetGameState = () => {
-			const centerY = Math.floor(GRID_SIZE / 2);
-			const centerX = Math.floor(GRID_SIZE / 2);
-			const snake = [
-				{ x: centerX, y: centerY },
-				{ x: centerX - 1, y: centerY },
-				{ x: centerX - 2, y: centerY },
-			];
-			return {
-				snake,
-				direction: { x: 1, y: 0 },
-				nextDirection: { x: 1, y: 0 },
-				food: spawnFood(snake),
-				score: 0,
-				isRunning: false,
-				isDone: false,
-			};
-		};
-
-		const maybeStart = () => {
-			if (!gameState?.isRunning && !gameState?.isDone) {
-				startGame();
-			}
-		};
-
-		const stopLoop = () => {
-			if (animationId) {
-				cancelAnimationFrame(animationId);
-				animationId = undefined;
-			}
-		};
-
-		const drawBoard = () => {
-			if (!ctx || !canvas || !gameState) return;
-			ctx.fillStyle = '#100826';
-			ctx.fillRect(0, 0, canvas.width, canvas.height);
-			ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
-			for (let i = 0; i <= GRID_SIZE; i += 1) {
-				ctx.beginPath();
-				ctx.moveTo(i * CELL_SIZE, 0);
-				ctx.lineTo(i * CELL_SIZE, canvas.height);
-				ctx.stroke();
-				ctx.beginPath();
-				ctx.moveTo(0, i * CELL_SIZE);
-				ctx.lineTo(canvas.width, i * CELL_SIZE);
-				ctx.stroke();
-			}
-
-			gameState.snake.forEach((segment, index) => {
-				ctx.fillStyle = index === 0 ? '#b388ff' : 'rgba(179, 136, 255, 0.8)';
-				ctx.fillRect(segment.x * CELL_SIZE, segment.y * CELL_SIZE, CELL_SIZE, CELL_SIZE);
-			});
-
-			ctx.fillStyle = '#80ffd3';
-			const foodX = gameState.food.x * CELL_SIZE + CELL_SIZE / 2;
-			const foodY = gameState.food.y * CELL_SIZE + CELL_SIZE / 2;
-			ctx.beginPath();
-			ctx.arc(foodX, foodY, CELL_SIZE / 3, 0, Math.PI * 2);
-			ctx.fill();
-		};
-
-		const handleWin = () => {
-			if (!gameState) return;
-			gameState.isRunning = false;
-			gameState.isDone = true;
-			stopLoop();
-			setStatus('All packets ingested! Bask in the nerd wisdom below.');
-			toggleBtn && (toggleBtn.textContent = 'Run again');
-			setQuoteVisible(true);
-			if (gameState.score > bestScore) {
-				bestScore = gameState.score;
-				if (bestEl) {
-					bestEl.textContent = String(bestScore);
-				}
-				saveBestScore();
-			}
-		};
-
-		const handleCrash = () => {
-			if (!gameState) return;
-			gameState.isRunning = false;
-			gameState.isDone = true;
-			stopLoop();
-			setStatus('Firewall collision! Press “Run again” to debug the path.');
-			toggleBtn && (toggleBtn.textContent = 'Run again');
-			setQuoteVisible(false);
-		};
-
-		const step = () => {
-			if (!gameState) return;
-			const { snake, direction, nextDirection, food } = gameState;
-			const newDirection = nextDirection;
-			gameState.direction = newDirection;
-			const head = {
-				x: snake[0].x + newDirection.x,
-				y: snake[0].y + newDirection.y,
-			};
-
-			const hitWall = head.x < 0 || head.x >= GRID_SIZE || head.y < 0 || head.y >= GRID_SIZE;
-			const hitSelf = snake.some((segment) => segment.x === head.x && segment.y === head.y);
-			if (hitWall || hitSelf) {
-				handleCrash();
-				return;
-			}
-
-			snake.unshift(head);
-			if (head.x === food.x && head.y === food.y) {
-				gameState.score += 1;
-				updateScore();
-				if (gameState.score >= TARGET_SCORE) {
-					handleWin();
-					return;
-				}
-				setStatus(`Packet secured! ${TARGET_SCORE - gameState.score} to go.`);
-				gameState.food = spawnFood(snake);
-			} else {
-				snake.pop();
-			}
-
-			drawBoard();
-		};
-
-		const loop = (timestamp) => {
-			if (!gameState?.isRunning) return;
-			if (timestamp - lastTick >= TICK_MS) {
-				lastTick = timestamp;
-				step();
-			}
-			animationId = requestAnimationFrame(loop);
-		};
-
-		const startGame = () => {
-			if (!ctx || !canvas) return;
-			gameState = resetGameState();
-			setQuoteVisible(false);
-			updateScore();
-			setStatus('Collect 8 packets before latency spikes. Go!');
-			toggleBtn && (toggleBtn.textContent = 'Restart run');
-			lastTick = 0;
-			gameState.isRunning = true;
-			gameState.isDone = false;
-			drawBoard();
-			stopLoop();
-			animationId = requestAnimationFrame(loop);
-		};
-
-		const directionFromKey = (key) => {
-			switch (key) {
-				case 'ArrowUp':
-				case 'w':
-				case 'W':
-					return { x: 0, y: -1 };
-				case 'ArrowDown':
-				case 's':
-				case 'S':
-					return { x: 0, y: 1 };
-				case 'ArrowLeft':
-				case 'a':
-				case 'A':
-					return { x: -1, y: 0 };
-				case 'ArrowRight':
-				case 'd':
-				case 'D':
-					return { x: 1, y: 0 };
-				default:
-					return null;
-			}
-		};
-
-		const queueDirection = (direction) => {
-			if (!gameState || !direction) return;
-			const { x, y } = direction;
-			const current = gameState.direction;
-			if (x === -current.x && y === -current.y) {
-				return;
-			}
-			gameState.nextDirection = direction;
-		};
-
-		const handleKeydown = (event) => {
-			const direction = directionFromKey(event.key);
-			if (!direction) {
-				return;
-			}
-			event.preventDefault();
-			maybeStart();
-			queueDirection(direction);
-		};
-
-		const handleControlInput = (event) => {
-			const target = event.target.closest('[data-direction]');
-			if (!target) return;
-			event.preventDefault();
-			const direction = directionFromName(target.dataset.direction);
-			if (!direction) return;
-			maybeStart();
-			queueDirection(direction);
-		};
-
-		const handleControlPointerDown = (event) => {
-			if (event.pointerType === 'mouse') {
-				return;
-			}
-			handleControlInput(event);
-		};
-
-		const handleTouchStart = (event) => {
-			if (!event.touches.length) return;
-			const touch = event.touches[0];
-			touchStartPoint = { x: touch.clientX, y: touch.clientY };
-			event.preventDefault();
-		};
-
-		const handleTouchMove = (event) => {
-			if (gameState?.isRunning) {
-				event.preventDefault();
-			}
-		};
-
-		const handleTouchEnd = (event) => {
-			if (!touchStartPoint || !event.changedTouches.length) return;
-			const touch = event.changedTouches[0];
-			const deltaX = touch.clientX - touchStartPoint.x;
-			const deltaY = touch.clientY - touchStartPoint.y;
-			const absX = Math.abs(deltaX);
-			const absY = Math.abs(deltaY);
-			const SWIPE_THRESHOLD = 24;
-			if (absX < SWIPE_THRESHOLD && absY < SWIPE_THRESHOLD) {
-				maybeStart();
-				touchStartPoint = undefined;
-				return;
-			}
-			let direction;
-			if (absX > absY) {
-				direction = directionFromName(deltaX > 0 ? 'right' : 'left');
-			} else {
-				direction = directionFromName(deltaY > 0 ? 'down' : 'up');
-			}
-			if (direction) {
-				maybeStart();
-				queueDirection(direction);
-			}
-			touchStartPoint = undefined;
-			event.preventDefault();
-		};
-
-		const init = () => {
-			if (!canvas || !ctx) return;
-			canvas.width = GRID_SIZE * CELL_SIZE;
-			canvas.height = GRID_SIZE * CELL_SIZE;
-			loadBestScore();
-			gameState = resetGameState();
-			drawBoard();
-			updateScore();
-			setStatus('Press “Boot sequence” or tap an arrow key to begin.');
-			setQuoteVisible(false);
-		};
-
-		if (typeof window !== 'undefined' && canvas && toggleBtn) {
-			init();
-			document.addEventListener('keydown', handleKeydown);
-			toggleBtn.addEventListener('click', startGame);
-			if (controlsEl) {
-				controlsEl.addEventListener('click', handleControlInput);
-				controlsEl.addEventListener('pointerdown', handleControlPointerDown);
-			}
-			if (canvas) {
-				canvas.addEventListener('touchstart', handleTouchStart, { passive: false });
-				canvas.addEventListener('touchmove', handleTouchMove, { passive: false });
-				canvas.addEventListener('touchend', handleTouchEnd, { passive: false });
-			}
-		}
-	</script>
-	<Footer />
-</body>
-
-</html>
+<style>
+	.intro h1 {
+		margin-bottom: 1.5rem;
+	}
+	.more {
+		margin-top: 1rem;
+		font-size: 0.85rem;
+	}
+</style>

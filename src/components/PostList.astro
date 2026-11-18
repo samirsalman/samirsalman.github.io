@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+import { url } from '../consts';
+
+interface Props {
+	posts: CollectionEntry<'blog'>[];
+}
+
+const { posts } = Astro.props;
+---
+
+{
+	posts.length === 0 ? (
+		<p class="muted">
+			Nothing here yet. I'm working on the first few posts. Follow along via <a href={url('rss.xml')}>RSS</a>.
+		</p>
+	) : (
+		<ul class="rows">
+			{posts.map((post) => (
+				<li>
+					<a href={url(`blog/${post.id}/`)}>
+						{post.data.title}
+						{post.data.draft && <span class="muted"> (draft)</span>}
+					</a>
+					<span class="meta">
+						<FormattedDate date={post.data.pubDate} />
+					</span>
+				</li>
+			))}
+		</ul>
+	)
+}
