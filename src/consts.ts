@@ -2,7 +2,7 @@
 
 export const SITE_TITLE = 'Samir Salman';
 export const SITE_DESCRIPTION =
-	'Machine learning engineer from Rome. I build AI systems that make it to production, and write about it.';
+	'Machine learning engineer from Rome, working on AI agent orchestration and agents that make a real difference.';
 
 export const EMAIL = 'samirsalman.dev@gmail.com';
 

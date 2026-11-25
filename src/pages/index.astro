@@ -32,19 +32,23 @@ const papers = [
 	<section class="intro">
 		<h1>Hi, I'm Samir.<span class="cursor" aria-hidden="true"></span></h1>
 		<p>
-			I'm a machine learning engineer from Rome. I like taking AI out of the notebook and turning it into
-			something people actually use, and making the infrastructure underneath it quietly reliable.
+			I'm a machine learning engineer from Rome, and these days I work on agent orchestration: getting many AI
+			agents to plan, coordinate and recover from their own mistakes, so they can take on real work instead of
+			living in demos. What I care about is whether they end up making a real difference in people's lives.
 		</p>
 		<p>
-			Right now I'm a founding engineer at a stealth AI startup in London, building from zero again. Before
-			that I built the AI team at Stip AI from
-			scratch (voice agents, RAG, lots of LangGraph), and kept 100+ machine translation models running in
-			production at <a href="https://translated.com" target="_blank" rel="noopener">Translated</a>.
+			Right now I'm a founding engineer at a stealth AI startup in London. Before that I built the AI team at
+			Stip AI from scratch (voice agents, RAG, lots of LangGraph), and kept 100+ machine translation models
+			running in production at <a href="https://translated.com" target="_blank" rel="noopener">Translated</a>.
 		</p>
 		<p>
 			I'm starting to <a href={url('blog/')}>write</a> about what I learn along the way. The best way to reach
 			me is <a href={`mailto:${EMAIL}`}>email</a>.
 		</p>
+		<figure class="quote">
+			<blockquote>“Control can sometimes be an illusion. But sometimes you need illusion to gain control.”</blockquote>
+			<figcaption>Mr. Robot</figcaption>
+		</figure>
 	</section>
 
 	<section>
@@ -112,6 +116,23 @@ const papers = [
 <style>
 	.intro h1 {
 		margin-bottom: 1.5rem;
+	}
+	.quote {
+		margin: 2rem 0 0;
+		padding-left: 1rem;
+		border-left: 2px solid var(--faint);
+	}
+	.quote blockquote {
+		margin: 0;
+		font-style: italic;
+	}
+	.quote figcaption {
+		margin-top: 0.25rem;
+		font-size: 0.85rem;
+		color: var(--muted);
+	}
+	.quote figcaption::before {
+		content: '— ';
 	}
 	.more {
 		margin-top: 1rem;
