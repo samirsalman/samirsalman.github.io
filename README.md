@@ -20,4 +20,3 @@ npm run build
 - `src/pages/index.astro`: homepage (intro, work, projects, papers)
 - `src/layouts/BlogPost.astro`: post layout
 - `src/styles/global.css`: all colors and type (light/dark)
-- `public/resume-samir-salman.pdf`: resume linked from the homepage
